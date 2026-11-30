@@ -1,6 +1,6 @@
 # Independent Luna Cypher follow-up
 
-In the original Luna Cypher runs, low effort with stored categorical values yielded 119 identity-exact answers out of 500, compared with 60 at medium effort with the schema alone. The direction reversed in the three repetitions that met the common sensitivity rule, with 20 versus 35 exact answers out of 150 per condition. Luna Cypher was the only one of the 16 model–language pairs with this reversal. This follow-up revisits the comparison on the same 50 questions and the same frozen Cypher packets. Each repetition comprises three fresh Codex sessions of `gpt-6-luna`.
+The follow-up used the same 50 questions and frozen Cypher packets as the first ten repetitions. Each repetition comprises three fresh Codex sessions of `gpt-6-luna`. The results support two comparisons. One tests the effect of supplying stored values at fixed low effort. The other compares that input with medium effort and the schema alone.
 
 The three conditions are low effort with schema only (LS), low effort with the schema and stored values (LD), and medium effort with schema only (MS). Repetitions K–T were scheduled before collection. Earlier sessions A–J stay in the [original comparison](../input_and_effort/). The [dated protocol](protocol.md), [schedule](schedule.jsonl), and [local pre-execution checksum record](pre_execution_freeze.json) document the follow-up design. The first-launch timestamps in the run inventory allow comparison with the local freeze time.
 
@@ -8,7 +8,24 @@ The collector ran fresh sessions through Codex CLI 0.171.0-alpha.13.2, using up 
 
 The primary estimate includes all scheduled sessions. A shared-letter sensitivity estimate keeps a repetition when each of its three sessions has complete documented packet exposure, all 50 queries, and no recorded response-assembly or helper-use deviation under the original rule. Native query errors remain in this estimate. Similar behavior across the two cohorts concerns repeated sessions on the same 50 questions.
 
-## Follow-up results
+## Value lists at fixed low effort
+
+Counts refer to exact answer sets on the same 50 questions. A retained pair requires both low-effort sessions to meet the input, submission, assembly and helper checks. The last column counts individual repetitions in which the value-list input scored higher, the same or lower.
+
+| Cohort | Assignments per input | Schema only | Schema and values | Higher / tied / lower |
+|---|---:|---:|---:|---:|
+| Original A–J, all ten | 500 | 50 | 119 | 4 / 2 / 4 |
+| Original, retained A, B, H | 150 | 25 | 20 | 1 / 0 / 2 |
+| Follow-up K–T, all ten | 500 | 58 | 143 | 6 / 0 / 4 |
+| Follow-up, retained L, O, P, Q, T | 250 | 48 | 76 | 3 / 0 / 2 |
+
+In original repetitions B and H, each of the 50 guided queries projected one column. The frozen questions request two to five columns. Both batches scored zero under the requested output contract.
+
+The total increased across all ten repetitions in both cohorts. Among retained pairs, the direction differed between cohorts. The [full writer comparison](../README.md#what-the-value-lists-changed) uses A–J for all 40 settings. The five retained K–T pairs also met the checks for the medium-effort input.
+
+## Low effort with values versus medium effort with the schema alone
+
+In the [original three-condition comparison](../input_and_effort/README.md), the low-effort value-list input produced 119 exact answers versus 60 for the medium-effort schema input across 500 assignments each. On the three repetitions retained across all three inputs, the counts were 20 versus 35 out of 150. The corresponding follow-up results are below.
 
 | K–T cohort | Assigned per condition | Low, schema only | Low, schema and values | Medium, schema only |
 |---|---:|---:|---:|---:|

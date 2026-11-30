@@ -32,9 +32,9 @@ Each entry gives the change in exact answers out of 500, first for SQL and then 
 | Sonnet 5.5 | +360 / +363 | +400 / +360 | — |
 | Haiku 5.5 | +147 / +305 | +326 / +326 | — |
 
-For Codex, the stricter input and submission checks retain 221 of 240 paired repetitions. Among the 24 model–effort–language combinations with at least one retained pair, 23 have more exact answers with the value lists. The exception is Luna at low effort in Cypher. Across its three retained pairs, the guided input yielded five fewer exact answers out of 150. Across all ten pairs, it yielded 69 more out of 500.
+Across all ten assigned repetitions, the value lists increased the total exact count in 40/40 settings. Keeping only paired repetitions in which both writers saw the complete packet, submitted all 50 queries and met the assembly and helper checks retains 221/240 Codex pairs and 145/160 Claude pairs. The value lists increased the total in 39/40 settings under this rule (23/24 Codex and 16/16 Claude).
 
-For Claude, the stricter input and submission checks retain 145 of 160 paired repetitions. Among the 16 model–effort–language combinations with at least one retained pair, 16 have more exact answers with the value lists.
+The remaining setting was Luna at low effort in Cypher. Over the original ten repetitions the exact count rose from 50 to 119 out of 500 assignments per input. On the three retained pairs it fell from 25 to 20 out of 150. Ten further repetitions used the same questions and frozen prompts. The exact count rose from 58 to 143 out of 500 and from 48 to 76 out of 250 across their five retained pairs. The original ten repetitions supply the paper's comparison across all writers. The [Luna follow-up](luna_cypher_confirmation/README.md#value-lists-at-fixed-low-effort) gives both cohorts and the individual repetition counts.
 
 ## Reproduce the paper results
 
