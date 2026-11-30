@@ -1,6 +1,6 @@
 # Replaying three interrupted Opus queries in SQLite 3.37.2
 
-Three of the 6,670 archived Opus SQL executions had returned the exact answer and then reached the 60-second limit in the SQLite 3.37.2 replay reported in Table 14. We ran each stored SQL statement once on the same released database, with the deadline removed. Each returned its one-row archived answer and matched the gold under both meeting-notation rules.
+Three of the 6,670 archived Opus SQL executions had returned the exact answer and then reached the 60-second limit in the SQLite 3.37.2 replay. We ran each stored SQL statement once on the same released database, with the deadline removed. Each returned its one-row archived answer and matched the gold under both meeting-notation rules.
 
 | Stored query and run | Archive (s) | Capped replay (s) | Follow-up wall time (s) |
 |---|---:|---:|---:|

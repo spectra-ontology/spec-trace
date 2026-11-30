@@ -48,6 +48,8 @@ The verifier reconstructs both the recorded-value and identity-aware exact score
 
 ## Reading the files
 
+The [three-condition comparison](input_and_effort/README.md) starts from the same low-effort, schema-only input. It compares adding stored categorical values at low effort with requesting medium effort on the original input for the same 50 questions.
+
 The Codex and Claude run indexes give the model, effort, workload, condition, repetition, packet hash and scored-response hash for each batch. Join each compressed JSON Lines observation to its index entry using `run`. Each observation contains both question identifiers, the submitted query, returned rows, execution status and both exact scores. A scored empty answer has `rows: []`. A missing submission or execution error has `rows: null`. Both count toward the assigned denominator.
 
 Codex scores the first captured file. Claude scores the delivered response. The `assemblyDeviation` flag identifies Claude sessions where a previously written file differed from that response. For direct-input Codex, `exposureComplete` records the full initial packet in the session transcript. For Claude, it records a check of the file contents visible in tool output. The full-workload check uses nonempty packet lines and the matched check uses all assigned packet leaves.
