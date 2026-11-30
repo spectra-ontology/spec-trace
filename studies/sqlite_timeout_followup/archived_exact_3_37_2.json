@@ -1,0 +1,258 @@
+{
+  "cohort": "Complete set of archived exact Opus executions interrupted in the 60 s SQLite 3.37.2 replay.",
+  "screened": 6670,
+  "selected": 3,
+  "capSeconds": null,
+  "execution": "Sequential; one fresh read-only, immutable connection per stored query; no warm-up or progress handler.",
+  "startedUtc": "2026-11-30T05:09:50.990341+00:00",
+  "python": "3.10.12",
+  "sqlite": "3.37.2",
+  "sqliteSourceId": "2022-01-06 13:25:41 872ba256cbf61d9290b571c0e6d82a20c224ca3ad82971edc46b29818d5dalt1",
+  "sha256Inputs": {
+    "benchmark/items_final/gate/core/chain_items_admitted.jsonl": "9f1b58a248ae56485d0349e4254d66e786f091fd7d838f0a8b1cedab5e6a0be2",
+    "benchmark/items_final/gate/ran5/chain_items_admitted.jsonl": "2ef1d3bab23f9d3e7fb8827fb976ad7179454bac093198d2be3a28ab39c16d64",
+    "code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/score_chain_eval.py": "5b66e6c7bd1f93edabb20387cd77e861e28cf4b2f89ebe4eb15d5b18c4e2e71e",
+    "sqlite/SHA256SUMS.txt": "eee6ba21b508306c6292358e2670cdb2b492c1a18c3bc58a04aa957ba2c9f53b",
+    "code/vldb_analysis/analysis/replay/RAN1_old.json": "0b75793aecd264f3f60a91a8823421fd0f7532886f1dfa736fcb1ee596dff2d1",
+    "code/vldb_analysis/analysis/replay/RAN2_old.json": "7840048e590bba5fffed9b5ff1f859c112ec5a6484a86e4198324042a996baf5",
+    "code/vldb_analysis/analysis/replay/RAN3_old.json": "150e171fe0130268f61f92d6ad424773311b9991708cb93c6c2e93b06ac6cc09",
+    "code/vldb_analysis/analysis/replay/RAN4_old.json": "90f98cb821a0e0dfcf4e7995cd6bb75480d4f35dc16e2e21088d5cd09c0d8011",
+    "code/vldb_analysis/analysis/replay/RAN5_old.json": "9bcc8f619ba89efebfa6c1a95c7cb1bcf59dcdcee4f4b2622e10519ebbf9afe5",
+    "responses/chain_eval/text2sql/RAN1_text2sql_runF.jsonl": "df08721d08e64354545d7bd377fb08dfd5795649ae311987bd3ad23f7b0c5fba",
+    "responses/chain_eval/text2sql/RAN5_text2sql_runD.jsonl": "03954cf1a56de80a01898d2cd4ed3a7ef9b20fcc22dc7cabb0aebe4a81f95ac3",
+    "studies/matched_domains/rescore.py": "f260c56f766acf330ce49b46d6b2f9ed2d336625b2508be50df246e301c31c33",
+    "studies/matched_domains/evidence/meeting_identity_source.json": "ff85c147dc3a2c675f44f1928eb9d70b05c58eb6ed2ac330b6228eb0ca3fab4d"
+  },
+  "fullNativeRowHash": "SHA-256 of UTF-8 compact JSON retaining SQLite scalar types and returned order.",
+  "cpuAffinity": [
+    10
+  ],
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "rows": [
+    {
+      "wg": "RAN1",
+      "id": "RAN1-full_chain-R1-2405514",
+      "condition": "opus_runF",
+      "databaseSha256": "5e0d83e8418d887ec17433a883695a7ebcbff25e4c9ff048f4c2bd95f0c16cc1",
+      "sql": "WITH d AS (SELECT id, number, presented_at FROM document WHERE number = 'R1-2405514' OR id = 'R1-2405514'), packlink(cr, pack_id) AS (SELECT cr, pack_id FROM cr_in_pack UNION SELECT cr, pack_id FROM pack_member), seclink(cr, section_id) AS (SELECT cr, section_id FROM cr_modifies_section UNION SELECT cr, section_id FROM section_modified_by), disp AS (SELECT dp.code AS disposition, COALESCE(m.label, r.meeting_id, pm.label, d.presented_at) AS wg_meeting FROM d JOIN disposition dp ON (dp.target = d.id OR dp.target = d.number) LEFT JOIN resolution r ON r.id = dp.resolution_id LEFT JOIN meeting m ON (m.id = r.meeting_id OR m.label = r.meeting_id) LEFT JOIN meeting pm ON pm.id = d.presented_at WHERE ((LOWER(COALESCE(dp.evidence_status,'')) LIKE '%verified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%unverified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%not_verified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%non_verified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%nonverified%') OR LOWER(COALESCE(dp.evidence_status,'')) IN ('true','1','yes','confirmed','pass','passed')) AND ((LOWER(COALESCE(dp.scope,'')) LIKE '%whole%' OR LOWER(COALESCE(dp.scope,'')) LIKE '%entire%' OR LOWER(COALESCE(dp.scope,'')) LIKE 'full%' OR LOWER(COALESCE(dp.scope,'')) IN ('document','doc','tdoc','all','document_level','doc_level')) AND LOWER(COALESCE(dp.scope,'')) NOT LIKE '%part%')), pk AS (SELECT p.pack_number AS cr_pack, p.tsg_meeting AS tsg_meeting FROM d JOIN packlink l ON (l.cr = d.id OR l.cr = d.number) JOIN cr_pack p ON (p.id = l.pack_id OR p.pack_number = l.pack_id)), cl AS (SELECT s.clause AS clause FROM d JOIN seclink x ON (x.cr = d.id OR x.cr = d.number) JOIN section s ON s.id = x.section_id WHERE (s.spec IS NULL OR REPLACE(s.spec,'.','') LIKE '%38214%')) SELECT DISTINCT disp.disposition AS disposition, disp.wg_meeting AS wg_meeting, pk.cr_pack AS cr_pack, pk.tsg_meeting AS tsg_meeting, cl.clause AS clause FROM disp CROSS JOIN pk CROSS JOIN cl",
+      "sqlSha256": "c3212f466ef684498eb921170984405c3a3d5d08a695e25309b57868fdaac86d",
+      "goldRows": [
+        [
+          "agreed",
+          "RAN1#117",
+          "RP-241065",
+          "RAN#104",
+          "6.2.1"
+        ]
+      ],
+      "archivedRows": [
+        [
+          "agreed",
+          "RAN1#117",
+          "RP-241065",
+          "RAN#104",
+          "6.2.1"
+        ]
+      ],
+      "archivedSeconds": 48.2,
+      "cappedSeconds": 60.001,
+      "cappedError": "interrupted",
+      "startedUtc": "2026-11-30T05:09:51.020703+00:00",
+      "wallNs": 48617261930,
+      "cpuNs": 48616605767,
+      "finishedUtc": "2026-11-30T05:10:39.638550+00:00",
+      "nativeRows": [
+        [
+          "agreed",
+          "RAN1#117",
+          "RP-241065",
+          "RAN#104",
+          "6.2.1"
+        ]
+      ],
+      "nativeRowsSha256": "f94e7d1054d691e3ab37fa1744183a0e53258ac8b62e17708d9df1604c617d19",
+      "equalsArchivedRowsInOrder": true,
+      "fields": [
+        "disposition",
+        "wg_meeting",
+        "cr_pack",
+        "tsg_meeting",
+        "clause"
+      ],
+      "nativeRowCount": 1,
+      "scoredRows": 1,
+      "recordedNotationScore": {
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "unreadable": 0
+      },
+      "meetingIdentityScore": {
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "unreadable": 0
+      }
+    },
+    {
+      "wg": "RAN1",
+      "id": "RAN1-full_chain-R1-2002764",
+      "condition": "opus_runF",
+      "databaseSha256": "5e0d83e8418d887ec17433a883695a7ebcbff25e4c9ff048f4c2bd95f0c16cc1",
+      "sql": "WITH d AS (SELECT id, number, presented_at FROM document WHERE number = 'R1-2002764' OR id = 'R1-2002764'), packlink(cr, pack_id) AS (SELECT cr, pack_id FROM cr_in_pack UNION SELECT cr, pack_id FROM pack_member), seclink(cr, section_id) AS (SELECT cr, section_id FROM cr_modifies_section UNION SELECT cr, section_id FROM section_modified_by), disp AS (SELECT dp.code AS disposition, COALESCE(m.label, r.meeting_id, pm.label, d.presented_at) AS wg_meeting FROM d JOIN disposition dp ON (dp.target = d.id OR dp.target = d.number) LEFT JOIN resolution r ON r.id = dp.resolution_id LEFT JOIN meeting m ON (m.id = r.meeting_id OR m.label = r.meeting_id) LEFT JOIN meeting pm ON pm.id = d.presented_at WHERE ((LOWER(COALESCE(dp.evidence_status,'')) LIKE '%verified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%unverified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%not_verified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%non_verified%' AND LOWER(COALESCE(dp.evidence_status,'')) NOT LIKE '%nonverified%') OR LOWER(COALESCE(dp.evidence_status,'')) IN ('true','1','yes','confirmed','pass','passed')) AND ((LOWER(COALESCE(dp.scope,'')) LIKE '%whole%' OR LOWER(COALESCE(dp.scope,'')) LIKE '%entire%' OR LOWER(COALESCE(dp.scope,'')) LIKE 'full%' OR LOWER(COALESCE(dp.scope,'')) IN ('document','doc','tdoc','all','document_level','doc_level')) AND LOWER(COALESCE(dp.scope,'')) NOT LIKE '%part%')), pk AS (SELECT p.pack_number AS cr_pack, p.tsg_meeting AS tsg_meeting FROM d JOIN packlink l ON (l.cr = d.id OR l.cr = d.number) JOIN cr_pack p ON (p.id = l.pack_id OR p.pack_number = l.pack_id)), cl AS (SELECT s.clause AS clause FROM d JOIN seclink x ON (x.cr = d.id OR x.cr = d.number) JOIN section s ON s.id = x.section_id WHERE (s.spec IS NULL OR REPLACE(s.spec,'.','') LIKE '%38214%')) SELECT DISTINCT disp.disposition AS disposition, disp.wg_meeting AS wg_meeting, pk.cr_pack AS cr_pack, pk.tsg_meeting AS tsg_meeting, cl.clause AS clause FROM disp CROSS JOIN pk CROSS JOIN cl",
+      "sqlSha256": "0fb307191a5d0f4aec3a29f154c344bdae4bbde8c531358f2df6db83bf6c61e9",
+      "goldRows": [
+        [
+          "agreed",
+          "RAN1#100b-e",
+          "RP-200683",
+          "RAN#88",
+          "5.2.1.4"
+        ]
+      ],
+      "archivedRows": [
+        [
+          "agreed",
+          "RAN1#100b-e",
+          "RP-200683",
+          "RAN#88",
+          "5.2.1.4"
+        ]
+      ],
+      "archivedSeconds": 47.6,
+      "cappedSeconds": 60.001,
+      "cappedError": "interrupted",
+      "startedUtc": "2026-11-30T05:10:39.678540+00:00",
+      "wallNs": 48308320197,
+      "cpuNs": 48307604167,
+      "finishedUtc": "2026-11-30T05:11:27.988043+00:00",
+      "nativeRows": [
+        [
+          "agreed",
+          "RAN1#100b-e",
+          "RP-200683",
+          "RAN#88",
+          "5.2.1.4"
+        ]
+      ],
+      "nativeRowsSha256": "20990344cad3a5bfb45bf559e260d86b4afce73d6701afc06ff676048dfb4b57",
+      "equalsArchivedRowsInOrder": true,
+      "fields": [
+        "disposition",
+        "wg_meeting",
+        "cr_pack",
+        "tsg_meeting",
+        "clause"
+      ],
+      "nativeRowCount": 1,
+      "scoredRows": 1,
+      "recordedNotationScore": {
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "unreadable": 0
+      },
+      "meetingIdentityScore": {
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "unreadable": 0
+      }
+    },
+    {
+      "wg": "RAN5",
+      "id": "RAN5-full_chain-R5-198894",
+      "condition": "opus_runD",
+      "databaseSha256": "58cc62435eb9a90b830862b5fe4ba18f82b8acd283c92abdfd2a146d6937cfcd",
+      "sql": "WITH dsp AS (SELECT coalesce(d.number, ds.target) AS num, ds.code AS code, mt.label AS wg_meeting FROM disposition ds JOIN resolution r ON r.id = ds.resolution_id JOIN meeting mt ON mt.id = r.meeting_id LEFT JOIN document d ON d.id = ds.target WHERE (CASE WHEN EXISTS (SELECT 1 FROM disposition z WHERE lower(z.evidence_status) LIKE '%source%verified%' AND lower(z.evidence_status) NOT LIKE '%unverif%' AND lower(z.evidence_status) NOT LIKE '%not%') THEN (lower(ds.evidence_status) LIKE '%source%verified%' AND lower(ds.evidence_status) NOT LIKE '%unverif%' AND lower(ds.evidence_status) NOT LIKE '%not%') ELSE ((lower(ds.evidence_status) LIKE '%verified%' OR lower(ds.evidence_status) LIKE '%confirmed%') AND lower(ds.evidence_status) NOT LIKE '%unverif%' AND lower(ds.evidence_status) NOT LIKE '%unconfirm%' AND lower(ds.evidence_status) NOT LIKE '%not%' AND lower(ds.evidence_status) NOT LIKE '%non%') END) AND (CASE WHEN EXISTS (SELECT 1 FROM disposition z WHERE lower(z.scope) LIKE '%whole%') THEN (lower(ds.scope) LIKE '%whole%' AND lower(ds.scope) NOT LIKE '%not%' AND lower(ds.scope) NOT LIKE '%part%') ELSE ((lower(replace(replace(replace(trim(ds.scope),'_',''),'-',''),' ','')) LIKE '%entire%' OR lower(replace(replace(replace(trim(ds.scope),'_',''),'-',''),' ','')) LIKE 'full%' OR lower(replace(replace(replace(trim(ds.scope),'_',''),'-',''),' ','')) IN ('document','doc','tdoc','documentlevel','tdoclevel','all','cr')) AND lower(replace(replace(replace(trim(ds.scope),'_',''),'-',''),' ','')) NOT LIKE '%part%') END) AND (upper(mt.wg) LIKE '%RAN%5%' OR upper(mt.wg) LIKE 'R5%' OR upper(mt.wg) LIKE '%WG5%' OR (mt.wg IS NULL AND (upper(mt.label) LIKE 'R5%' OR upper(replace(mt.label,' ','')) LIKE '%RAN5%' OR upper(mt.label) LIKE '%WG5%')))), pmap AS (SELECT id AS pid, pack_number, tsg_meeting FROM cr_pack UNION SELECT pack_number AS pid, pack_number, tsg_meeting FROM cr_pack WHERE pack_number IS NOT NULL), pk AS (SELECT coalesce(d.number, x.cr) AS num, p.pack_number AS cr_pack, p.tsg_meeting AS tsg_meeting FROM (SELECT cr, pack_id FROM cr_in_pack UNION SELECT cr, pack_id FROM pack_member) x JOIN pmap p ON p.pid = x.pack_id LEFT JOIN document d ON d.id = x.cr), md AS (SELECT coalesce(d.number, x.cr) AS num, x.section_id AS section_id FROM (SELECT cr, section_id FROM cr_modifies_section UNION SELECT cr, section_id FROM section_modified_by) x LEFT JOIN document d ON d.id = x.cr), tgt AS (SELECT number AS num FROM document WHERE number = 'R5-198894' OR id = 'R5-198894' UNION SELECT 'R5-198894') SELECT DISTINCT dsp.code AS disposition, dsp.wg_meeting AS wg_meeting, pk.cr_pack AS cr_pack, pk.tsg_meeting AS tsg_meeting, s.clause AS clause FROM tgt JOIN dsp ON dsp.num = tgt.num JOIN pk ON pk.num = tgt.num JOIN md ON md.num = tgt.num JOIN section s ON s.id = md.section_id WHERE replace(replace(replace(replace(replace(replace(upper(trim(s.spec)),'TS',''),'TR',''),' ',''),'.',''),'-',''),'_','') = '385231'",
+      "sqlSha256": "de4d888676e31ff470bba896a06969d4dd134c811bf9d2dcbc9ab70ad3bf3723",
+      "goldRows": [
+        [
+          "agreed",
+          "RAN5#85",
+          "RP-192468",
+          "RAN#86",
+          "7.1.2.2.5"
+        ]
+      ],
+      "archivedRows": [
+        [
+          "agreed",
+          "RAN5#85",
+          "RP-192468",
+          "RAN#86",
+          "7.1.2.2.5"
+        ]
+      ],
+      "archivedSeconds": 58.6,
+      "cappedSeconds": 60.002,
+      "cappedError": "interrupted",
+      "startedUtc": "2026-11-30T05:11:28.052475+00:00",
+      "wallNs": 59707775637,
+      "cpuNs": 59707011176,
+      "finishedUtc": "2026-11-30T05:12:27.760937+00:00",
+      "nativeRows": [
+        [
+          "agreed",
+          "RAN5#85",
+          "RP-192468",
+          "RAN#86",
+          "7.1.2.2.5"
+        ]
+      ],
+      "nativeRowsSha256": "ade1f6d28958e5382e782c5b9d34e96690f478e1855ad7f999c25a6706a65b49",
+      "equalsArchivedRowsInOrder": true,
+      "fields": [
+        "disposition",
+        "wg_meeting",
+        "cr_pack",
+        "tsg_meeting",
+        "clause"
+      ],
+      "nativeRowCount": 1,
+      "scoredRows": 1,
+      "recordedNotationScore": {
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "unreadable": 0
+      },
+      "meetingIdentityScore": {
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "unreadable": 0
+      }
+    }
+  ],
+  "finishedUtc": "2026-11-30T05:12:27.761522+00:00",
+  "scoring": {
+    "rowPresentation": "Return all native rows; score the first 2,000, casting non-null cells to strings per replay_stored_sql.py.",
+    "recordedNotation": "code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/score_chain_eval.py:score",
+    "meetingIdentity": "studies/matched_domains/rescore.py:identity_rows then recorded-notation score",
+    "keptElectronicSpellings": [
+      "ran1#100-e"
+    ]
+  },
+  "reproductionCommand": "taskset -c 10 python3.10 -B studies/sqlite_timeout_followup/replay_archived_exact.py --artifact . --database-dir sqlite --out /tmp/archived-exact-3-37-2.json",
+  "cachePolicy": "No explicit SQLite or OS cache flush or priming. Before each connection, SHA-256 verification reads the database file; this can warm the OS file cache. Each statement gets a new SQLite connection with library defaults.",
+  "postRunHostSample": {
+    "sampleUtc": "2026-11-30T05:13:28.755726+00:00",
+    "phase": "After completion; single host-load sample.",
+    "cpuModel": "Intel(R) Core(TM) Ultra 7 265K",
+    "memoryTotal": "MemTotal:       65524868 kB",
+    "loadAverage1m5m15m": [
+      3.79345703125,
+      2.9287109375,
+      1.798828125
+    ],
+    "kernelRelease": "6.6.87.2-microsoft-standard-WSL2",
+    "logicalCpuCount": 20
+  }
+}
