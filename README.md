@@ -1,6 +1,6 @@
 # SPECTRA: An Ontology and Benchmark for 3GPP Traceability [Experiment, Analysis & Benchmark]
 
-This package provides the query graph of five 3GPP Radio Access Network working groups in JSON-LD and SQLite, the vocabulary and constraints it instantiates, 667 admitted chain questions, stored model responses, scores, and executable build and checking tools. The graph connects contributions, target-specific dispositions, meetings, CR packs and clauses. Its measured footprint is in `sources/released_record_counts.json`.
+This package provides the query graph of five 3GPP Radio Access Network working groups in JSON-LD and SQLite, the vocabulary and constraints it instantiates, 667 main trace questions, a 297-question order extension, stored model responses, scores, and executable build and checking tools. The graph connects contributions, target-specific dispositions, meetings, CR packs and clauses. Its measured footprint is in `sources/released_record_counts.json`.
 
 The source documents are identified by archive path, SHA-256 and locator. The record projection supports the chain benchmark; the separate CQ input views preserve the process structure and fields consumed by all 654 competency queries. For disposition-evidence validation, `restore/` retrieves the cited reports and rehydrates the quote fields locally. Original disposition statuses describe the source graph.
 
@@ -36,6 +36,7 @@ Each study preserves its own inputs, complete outputs and execution receipts. Ch
 | [Repeated query writers](studies/repeated_query_writers/README.md) | Eight models writing SQL and Cypher on fixed questions | Ten full-workload repetitions per model and language, plus the matched 50-question domain study. |
 | [Query writers across effort settings](studies/query_writer_effort/README.md) | Eight query writers and two SQL/Cypher workloads | Within-writer effects of categorical value lists, measured over ten repetitions at each effort setting. |
 | [Scope-value replay](studies/scope_intervention/README.md) | A one-literal intervention on fixed saved queries | All 298 preclassified scope failures recover their gold sets. |
+| [SQLite release replay](studies/sqlite_timeout_followup/README.md) | The same 6,670 stored Opus SQL submissions on two SQLite builds | Reproduce Table 11 and inspect the ten completion times per build for each of three queries. |
 | [Semantic witnesses](studies/semantic_witnesses/README.md) and [anchor comparison](studies/witness_selection_value/README.md) | Data that distinguish grouping, set, tie and composition errors | In the same 66 available cells, witness selection detects 162/200 fixed controls versus 93/200 under the hash baseline. |
 | [Semantic coverage census](studies/semantic_witnesses/coverage_census/README.md) | Raw candidate properties, joint witness predicates and their construction trace | Recomputes all 2,269,290 candidates across 95 cells and accounts for the 66 supported and 29 unavailable cells. |
 | [Full-candidate sensitivity](studies/witness_selection_value/full_candidate_sensitivity/README.md) | Exact uniform-anchor policies over all 2,269,290 frozen candidate/cell memberships | Across 66 available cells, expected discrimination is 80.77% under eligible-anchor selection and 48.76% under pre-predicate selection; the 87 other controls improve by 12.28 percentage points under control-slot weighting. Complete distributions and all 29 unavailable cells are retained. |
@@ -53,10 +54,9 @@ For the [full-candidate policy census](studies/witness_selection_value/full_cand
 |---|---|
 | `records/` | 48 JSON-LD files, partitioned by phase and WG; eight large files use gzip. RAN5 pack/clause records are in `records/RAN5_graph_export/RAN5/`. |
 | `sqlite/` | Five query databases, each with 11 tables; four use gzip. `SHA256SUMS.txt` covers the database bytes before and after compression. |
-| `ontology/` | The internal 7.3.0 vocabulary and SHACL snapshots used during construction. |
+| `ontology/` | The construction vocabulary and SHACL snapshots (7.3.0), with the [disposition-scope mapping](ontology/scope_mapping.md) used by the graph, SQL and gold records. |
 | `docs/` | The package vocabulary 1.2.0, 44 companion SHACL shapes, documentation and build provenance. Current term sets match the internal snapshot. |
 | `metadata/` | [DCAT and VoID descriptions](metadata/dcat_void.ttl) and [archived body-graph descriptions](metadata/archived_body_graphs.ttl) of the package and its 57 RDF/SQLite distributions, with paths, formats, sizes and rights scopes; annotation normalization code. |
-| `ontology/` | [Disposition scope and verification](ontology/scope_mapping.md), including graph-to-SQL correspondence and original gold evidence uses. |
 | `benchmark/` | 670 drawn main items, their 667 admitted items and gate reports; fixed anchors; 300 drawn order-extension items and 297 admitted items; [family answer contract](benchmark/ANSWER_CONTRACT.md), [archived prompts and new-run wrapper](benchmark/task_exposure/README.md). |
 | `abstention/` | 160 abstention items, checks, packets, stored responses and scores, in 133 files. |
 | `responses/` | 3,052 stored response, query, score and analysis files. |
