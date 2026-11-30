@@ -146,11 +146,15 @@ def main():
             pairs = [(x, y) for x, y in zip(a, b) if suite == 'all' or x['suite'] == suite]
             gains = sum(not x['identityScores']['exact'] and y['identityScores']['exact'] for x, y in pairs)
             losses = sum(x['identityScores']['exact'] and not y['identityScores']['exact'] for x, y in pairs)
+            # Preserve the archived left-to-right sum across Python versions.
+            total_f1_difference = 0.0
+            for left_row, right_row in pairs:
+                total_f1_difference += right_row['identityScores']['f1'] - left_row['identityScores']['f1']
             contrasts.append({'kind': kind, 'left': left, 'right': right, 'suite': suite, 'n': len(pairs),
                 'completeInputPair': complete_input,
                 'eligibleControlledContrast': complete_input and valid_assembly,
                 'exactGains': gains, 'exactLosses': losses, 'exactDifference': gains-losses,
-                'macroF1Difference': sum(y['identityScores']['f1']-x['identityScores']['f1'] for x, y in pairs)/len(pairs)})
+                'macroF1Difference': total_f1_difference / len(pairs)})
     for model in load(SPEC / 'protocol.json')['requestedModels']:
         for repetition in ['A', 'B']:
             for lang in ['sql', 'cypher']:

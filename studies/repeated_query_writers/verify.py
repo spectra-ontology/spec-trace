@@ -31,6 +31,30 @@ def load(path):
     return json.loads(path.read_bytes())
 
 
+def captured_input(release, name, expected_digest):
+    """Verify the original study input, including graph manifests rebound to a later analysis."""
+    raw = (release / name).read_bytes()
+    if sha(raw) == expected_digest:
+        return raw
+    native = Path("studies/codex_model_comparison/native_restore")
+    manifest_names = {str(native / "source" / f"RAN{i}" / "manifest.json") for i in range(1, 6)}
+    require(name in manifest_names, "Input checksum: " + name)
+    binding = load(release / native / "analysis_binding.json")
+    pins = binding["bindings"][str(Path(name).relative_to(native))]
+    require(pins["captureSha256"] == expected_digest and pins["currentSha256"] == sha(raw),
+            "Graph manifest binding: " + name)
+    # Only the analysis digest in the manifest changed. Reconstruct the capture bytes
+    # and check their complete original digest, including graph contents and query pins.
+    def analysis_field(version):
+        entry = binding[version]
+        digest = sha((release / native / entry["file"]).read_bytes())
+        require(digest == entry["sha256"], "Analysis checksum: " + version)
+        return ('"analysisSha256": "' + digest + '"').encode("ascii")
+    captured = raw.replace(analysis_field("currentAnalysis"), analysis_field("captureAnalysis"))
+    require(sha(captured) == expected_digest, "Captured graph manifest checksum: " + name)
+    return captured
+
+
 def encoded(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
@@ -65,7 +89,7 @@ def build_summary(check_gold=None):
     question_labels = {}
     if check_gold is not None:
         for name, signature in contracts["inputs"].items():
-            require(sha((check_gold / name).read_bytes()) == signature, "Input checksum: " + name)
+            captured_input(check_gold, name, signature)
         scorer, kept, gold = gold_inputs(check_gold)
         for study, items in gold.items():
             expected = {r["id"]: fingerprint(scorer, r, r["gold"], kept) for r in items}

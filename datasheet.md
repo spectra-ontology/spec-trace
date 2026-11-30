@@ -34,7 +34,7 @@ The records also support research on building source-bound records from meeting 
 2. *Identity-review receipts* (`receipts/`), cited by the disposition records where a report entry and the document list describe the same document differently.
 3. *Benchmark items* (`benchmark/`), each with a question, the requested fields, gold rows and evidence.
 4. *Abstention items* (`abstention/`), each with the gold class `answer`, `none` (empty answer) or `insufficient` (the records lack the needed fact).
-5. *Stored responses, scores and analysis results* (`responses/`, `diagnosis/`) of every evaluated condition.
+5. *Stored responses, scores and analysis results* in [responses](responses/), [diagnosis](diagnosis/) and individual [studies](studies/).
 
 **Record counts.** SQLite row counts, equal to the JSON-LD node counts:
 
@@ -49,7 +49,7 @@ The records also support research on building source-bound records from meeting 
 
 1. *Resolutions:* 348,952 document dispositions, 33,509 agreements, 3,569 conclusions and 1,621 working assumptions.
 2. *Disposition codes:* 16 distinct codes, from `agreed` to `withdrawn`.
-3. *Disposition scope:* 331,932 dispositions apply to the whole target and 1,607 to part of a document. The other 24,523 have the status `pending` and the scope `undetermined`, which marks the dispositions to which the source-verification rule assigned no code.
+3. *Disposition scope:* 331,932 dispositions apply to the whole target and 1,607 to part of a document. The remaining 24,523 store the code `ambiguous`, the scope `undetermined`, and the status `pending`.
 
 **Coverage.** The records cover 281 working-group meetings:
 
@@ -92,7 +92,7 @@ Source-verified dispositions cite 276 meeting reports: 61 in RAN1, 61 in RAN2, 5
 
 **Abstention items.** 160 items: 60 in RAN3, 60 in RAN4 and 40 in RAN5. By class, 60 are `answer`, 60 `none` and 40 `insufficient`; the `insufficient` items are in RAN3 and RAN4.
 
-**Stored responses.** `responses/` holds the responses of the conditions evaluated in the paper:
+**Stored responses.** The original evaluations below are under `responses/`. The [repeat study](studies/repeated_query_writers/README.md) and [effort comparison](studies/query_writer_effort/README.md) provide their own submissions and scoring records.
 
 1. *Closed-book, dense retrieval (eight chunks), oracle evidence and oracle text only,* each with llama3.1:8b and qwen2.5:14b on a local GPU; dense retrieval embeds with bge-m3.
 2. *Search agents* (Claude Opus 5.5): text search over passages that carry the record fields, the same over passages without them, raw-text search over the documents, and a dense retrieval tool.
@@ -154,7 +154,7 @@ The separate CQ input views in `sources/competency_queries/graph_view/` preserve
 
 ## 3. Collection process
 
-**Sources.** All inputs come from the public 3GPP file archive (https://www.3gpp.org/ftp):
+**Sources.** The process records come from the public 3GPP file archive (https://www.3gpp.org/ftp). The [practitioner questions](studies/practitioner_questions/README.md) and [mailing-list study](studies/correspondence_context/README.md) describe the sources of their respective inputs. The archive supplies the following records.
 
 1. working-group meeting reports;
 2. TDoc lists (spreadsheets);
@@ -181,7 +181,7 @@ Where a report entry and the document list describe the same document differentl
 1. *Report text.* A report is read as body blocks with tracked changes accepted. A locator names either a half-open range of body blocks (`accepted body blocks [i,j)`) or a table block and row with the body blocks that govern it (`accepted table block t row r; governing body blocks [i,j)`).
 2. *Disposition codes.* A named sentence rule assigns one of 16 codes. The record's `assessmentMethod` keeps the rule, the scope, the subject and the identity of the target document.
 3. *Hashes.* Each hash is the SHA-256 of the cited file.
-4. *Clause links.* These are read from the clauses-affected field of the change-request cover and resolved against the clause index of the specification at the change request's target release.
+4. *Clause links.* The resolver reads the clauses-affected field on the change-request cover, prefers the target release, and falls back to a matching indexed edition. Edition-specific queries compare the stored section release with the request’s target. The [edition census](diagnosis/section_editions/README.md) reports counts by working group.
 5. *Pack links.* These come from the cover sheet of each plenary CR pack and from the pack directory that holds each change request.
 6. *Raw data.* The raw sources stay in the public 3GPP archive; the source manifest records the URLs and hashes of the cited meeting reports.
 
@@ -214,9 +214,9 @@ The restore script downloads each archive, checks the archive hash and the membe
 
 ## 7. Maintenance
 
-**Maintainers.** The authors maintain the package through the issue tracker of the repository (https://github.com/spectra-ontology/spec-trace/issues).
+**Maintainers.** The author maintains the package through the issue tracker of the repository (https://github.com/spectra-ontology/spec-trace/issues).
 
-**Versions.** Releases are tagged in the repository. Benchmark items are frozen within a release, and the question hash in each stored response ties it to its item.
+**Versions.** The manuscript links to the exact Git commit used for the experiments. Benchmark items are frozen within that snapshot, and the question hash in each stored response ties it to its item.
 
 **Contributions.** Corrections and new question families are proposed through the issue tracker and enter through the same gate as the released items.
 

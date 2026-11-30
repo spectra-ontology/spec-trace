@@ -4,6 +4,8 @@ This input package reconstructs the graph projection consumed by all 750 execute
 
 `dependencies.json` enumerates every executed query and its source-file/query digest. Its 29-property whitelist conservatively includes temporary-map field names. Complete nodes, labels, directed relationship occurrences, endpoints and types support fixed labels, paths, entity comparisons, `startNode`, `endNode`, and `type`. Preserved unbound query parameters reproduce the original missing-parameter outcomes. Each overlay replaces an affected node's complete projected property map; composition with the published base preserves both present and absent values.
 
+The [capture analysis](capture_analysis.json) identifies the original graph and the [study analysis](../analysis.json) reports the same runs with additional paired comparisons. The current dependency and working-group manifests bind the published study analysis. All 750 query digests and the graph inputs are identical across these two analyses. The [binding record](analysis_binding.json) gives both digests for each affected manifest. The dated capture summaries, schema-token observations and replay receipts carry their original digests. To verify an original manifest from the current bytes, replace the current analysis digest with the capture analysis digest and check the listed capture SHA-256.
+
 ## Files
 
 - `source/RANn/manifest.json`: source counts, repeated native fingerprints, complete topology-comparison coverage, property overlay shards, and base-view/helper/adapter bindings.

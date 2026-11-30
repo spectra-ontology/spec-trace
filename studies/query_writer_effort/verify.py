@@ -63,7 +63,7 @@ def build(release, platforms=("Codex", "Claude")):
                     "Stored scope values missing from guided input")
     fingerprints = data(original/"items.json")
     for name, digest in fingerprints["inputs"].items():
-        require(prior.sha((release/name).read_bytes()) == digest, "Published input changed: "+name)
+        prior.captured_input(release, name, digest)
     reused = {}
     if "Claude" in platforms:
         for study in gold:

@@ -44,7 +44,7 @@ def main():
                 r.update(first)
     stored = v.load(v.HERE/"items.json")
     for name, h in stored["inputs"].items():
-        v.require(v.sha((release/name).read_bytes()) == h, "Pinned scorer or input checksum: " + name)
+        v.captured_input(release, name, h)
     scorer, kept, groups = v.gold_inputs(release)
     gold = {item["id"]:item for item in groups[args.study]}
     native_name = "studies/codex_model_comparison/replay_queries.py"

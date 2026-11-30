@@ -9,6 +9,8 @@ This study joins each submitted SQL or Cypher query to its benchmark question, n
 
 The full study contains 800 sessions. A repetition pools five working-group batches and uses the same 667 questions. The matched study contains 192 sessions of 50 assigned questions each. Repetitions measure variability on these fixed questions. The shared A/B repetitions support the matched comparison across both cohorts. All configurations requested medium effort. The run table records the observed model and effort when the session receipt contains them. For full-workload Claude runs it also counts nonempty packet lines and lines absent from the recorded tool output. Execution used SQLite 3.37.2 and Neo4j 5.26.0 with a 60-second query limit and at most 2,000 returned rows. The historical prompt experiments have their own exposure conditions and run counts in [the experiment guide](../../EXPERIMENTS.md).
 
+The study records the five native graph manifest hashes used during capture. The [analysis binding](../codex_model_comparison/native_restore/analysis_binding.json) connects them to the current restore inputs. The verifier reconstructs each original manifest and checks its complete SHA-256 before scoring.
+
 ## Inspect and verify the results
 
 Run the commands from this study directory. The first command uses the Python standard library and this directory alone. The second also checks the scorer, native adapter, database descriptors, question families, working groups, packet IDs, gold answer sets and solver-packet hashes against the surrounding public release.

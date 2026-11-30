@@ -27,9 +27,8 @@ def main():
     original = queries[0]
     if not original.startswith("MATCH (d:Tdoc)") or "CRPack" in original:
         raise ValueError("Original query shape differs")
-    manifest = (release / "studies/codex_model_comparison/native_restore/source/RAN3/manifest.json").read_bytes()
-    if verify.sha(manifest) != receipt["graphManifestSha256"]:
-        raise ValueError("Released RAN3 graph manifest differs")
+    manifest = verify.captured_input(release, "studies/codex_model_comparison/native_restore/source/RAN3/manifest.json",
+                                     receipt["graphManifestSha256"])
     source = None
     scorer, kept, gold = verify.gold_inputs(release)
     by_id = {row["id"]: row for row in gold["full667"]}

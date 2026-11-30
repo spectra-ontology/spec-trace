@@ -2,10 +2,11 @@
 
 The release connects process records, generated questions and recorded experimental outcomes. Begin with the offline replay in the [README](README.md#start-with-the-published-results); then choose the source checks or benchmark construction relevant to your use. [Experimental interfaces and inputs](EXPERIMENTS.md) identifies the information available in each measured condition.
 
-Run `mkdir -p work/checks` and `python3 -B restore/check_manifests.py --release . --out work/checks/manifests.json` to verify every nested checksum manifest, including the uncompressed SQLite pins, before choosing a workflow. The gate also checks that each directory has one checksum manifest.
+Run `mkdir -p work/checks` and `python3 -B restore/check_manifests.py --release . --out work/checks/manifests.json` to verify every nested checksum manifest, including the uncompressed SQLite pins, before choosing a workflow. The gate verifies each listed checksum and detects directories containing both supported manifest formats.
 
 | Evidence | Inputs and command | Expected output and interpretation |
 |---|---|---|
+| Three-way abstention | From the release root, run the [scorer](code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/score_chain_eval.py) as shown below. | Score an empty answer and an explicit insufficient-evidence answer separately on 160 items. |
 | Repeated query writers | [Study inputs, responses and replay](studies/repeated_query_writers/README.md) | Recompute per-model and per-repetition exact counts on 667 questions and inspect paired value-domain outcomes on 50 items. |
 | Figure 2, evidence access | [Regenerate the figure](studies/evidence_access_figure/README.md) | Reconstruct the six access paths, including the one-hop range of 554–575 out of 581 answerable questions, from the released measurements. |
 | Query writers across effort settings | [Inputs, submitted queries, rows and verifier](studies/query_writer_effort/README.md) | Recompute 40 value-domain contrasts for two writer protocols and check all 306,800 assignments against the published answer sets. |
@@ -42,6 +43,17 @@ Run `mkdir -p work/checks` and `python3 -B restore/check_manifests.py --release 
 | Complete corpus-wide source audits | [Source inventory, metadata and original readers](restore/census/README.md), with a local source tree | Whole-corpus execution from the original local sources reproduces the recorded scientific outputs. Fresh-download and native-conversion pilots retain their enumerated coverage and receipts. |
 | Reconstructed scientific-reader inputs | [Executed reconstructed-tree gate](restore/census_reconstructed/README.md), expected selected fixture, native-byte and conversion proofs | Seven exact native inputs and six reconstructed CR forms plus one cover, with both complete original audit comparisons over the original base. Checks 148,110 base-file hashes, complete path coverage, public projected diagnostic digests and 13 mutation controls. |
 | Further measurements and recorded diagnoses | `code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/`, `code/vldb_analysis/analysis/`, `responses/`, `diagnosis/` | Script dependencies and result provenance are listed in `code_report.md` and `code_manifest.json`. Each measurement retains its own engine, input and timing scope. |
+
+
+For the three-way abstention example, run this Bash command from the release root.
+The first Opus Cypher submission scores 0/160. After execution feedback, the repaired queries score 160/160.
+
+```bash
+python3 -B code/scripts/publication/paper/ongoing/vldb-2027-experiment-analysis-benchmark/score_chain_eval.py \
+  --items abstention/RAN[345]/abstention_items_admitted.jsonl \
+  --responses abstention/responses/RAN[345]_text2cypher_claude_subagent_runA{,_repair}.jsonl \
+  --out work/checks/abstention-opus-a.json
+```
 
 ## Runtime and access
 
