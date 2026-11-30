@@ -48,7 +48,7 @@ The verifier reconstructs both the recorded-value and identity-aware exact score
 
 ## Reading the files
 
-The [three-condition comparison](input_and_effort/README.md) starts from the same low-effort, schema-only input. It compares adding stored categorical values at low effort with requesting medium effort on the original input for the same 50 questions.
+The [three-condition comparison](input_and_effort/README.md) starts from the same low-effort, schema-only input. It compares adding stored categorical values at low effort with requesting medium effort on the original input for the same 50 questions. The [Luna Cypher follow-up](luna_cypher_confirmation/README.md) reports ten new sessions per condition on these 50 questions and gives the results for each retained repetition.
 
 The Codex and Claude run indexes give the model, effort, workload, condition, repetition, packet hash and scored-response hash for each batch. Join each compressed JSON Lines observation to its index entry using `run`. Each observation contains both question identifiers, the submitted query, returned rows, execution status and both exact scores. A scored empty answer has `rows: []`. A missing submission or execution error has `rows: null`. Both count toward the assigned denominator.
 
