@@ -46,6 +46,12 @@ python3 -B studies/query_writer_effort/verify.py
 
 The verifier reconstructs both the recorded-value and identity-aware exact scores from each returned row set, checks the question inventory and packet hashes, and recomputes every entry in [the results table](results.json). It also reconciles all 61,360 Claude medium observations against the earlier query hashes and returned-set fingerprints. The SQLite and Neo4j replay instructions describe the engine inputs, query policies and working-group snapshots. [Native replay instructions](../codex_model_comparison/README.md)
 
+The [family breakdown](family_counts.py) groups all 40,000 assigned answers from these original ten repetitions by the matched question’s family. Across the two pack-lookup families, exact answers rose from 3,625 to 3,698 out of 4,000 per input. Across the other eight families, which require a qualifying disposition, exact answers rose from 805 to 13,632 out of 16,000 per input. The command prints both inputs for each family and for each of these two groups.
+
+```sh
+python3 -B studies/query_writer_effort/family_counts.py
+```
+
 ## Reading the files
 
 The [three-condition comparison](input_and_effort/README.md) starts from the same low-effort, schema-only input. It compares adding stored categorical values at low effort with requesting medium effort on the original input for the same 50 questions. The [Luna Cypher follow-up](luna_cypher_confirmation/README.md) reports ten new sessions per condition on these 50 questions and gives the results for each retained repetition.
