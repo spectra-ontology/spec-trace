@@ -57,10 +57,42 @@ Add `--first-write` on one of the three reconstructed batches to replay its firs
 
 ## What changed the returned rows
 
-The [SQL output-field diagnostic](IDENTIFIER_PROJECTION.md) reconstructs saved answer sets using the display fields named in the questions. The Cypher pack-origin diagnostic binds the pack named in each of 20 RAN3 questions. Verify the query edits and answer sets against the release, or supply a read-only RAN3 Bolt URI for native replay. The Figure 3 panel reads the per-repetition counts in the full-workload summary. It was rendered with Python 3.10.12 and Matplotlib 3.10.8.
+The [SQL output-field diagnostic](IDENTIFIER_PROJECTION.md) reconstructs saved answer sets using the display fields named in the questions. The Cypher pack-origin diagnostic binds the pack named in each of 20 RAN3 questions. Verify the query edits and answer sets against the release, or supply a read-only RAN3 Bolt URI for native replay. Figure 3(c) reads the per-repetition counts in the full-workload summary. It was rendered with Python 3.10.12 and Matplotlib 3.10.8.
 
 ```sh
 python3 -B verify_pack_anchor.py --release ../..
 python3 -B verify_pack_anchor.py --release ../.. --bolt "$RAN3_BOLT_URI"
 python3 -B plot_repeats.py summary.json repeat_accuracy.pdf
+```
+
+To reproduce the cohort comparisons accompanying Figure 3(c), run the following from this directory. Each group pools four writers and ten repetitions of the same 667 questions. The last column counts queries that returned the empty set for a nonempty reference answer. The exact column includes empty answers that match the reference.
+
+```sh
+python3 - <<'PYTHON'
+import gzip
+import hashlib
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+runs = json.loads(Path("runs.json").read_text())
+group = {
+    run["run"]: (run["cohort"], run["language"])
+    for run in runs if run["study"] == "full667"
+}
+empty_set = hashlib.sha256(b"[]").hexdigest()
+counts = defaultdict(Counter)
+with gzip.open("full667.jsonl.gz", "rt") as rows:
+    for line in rows:
+        row = json.loads(line)
+        totals = counts[group[row["run"]]]
+        totals["assigned"] += 1
+        totals["exact"] += row["exact"]
+        if row["returnedIdentitySetSha256"] == empty_set and not row["exact"]:
+            totals["empty_on_nonempty"] += 1
+
+print("cohort language assigned exact empty_on_nonempty")
+for (cohort, language), totals in sorted(counts.items()):
+    print(cohort, language, totals["assigned"], totals["exact"], totals["empty_on_nonempty"])
+PYTHON
 ```
