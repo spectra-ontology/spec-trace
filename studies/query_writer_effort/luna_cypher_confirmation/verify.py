@@ -54,6 +54,56 @@ def first_queries(raw, identifiers):
         return {}
 
 
+def verify_original_pairs(release, scorer, gold, kept, packet_order):
+    """Reconstruct the published A/B/H outcomes; tool-event attribution comes from the recorded traces."""
+    original = release / "studies/query_writer_effort"
+    cases = load(HERE / "pre_submission_events.json")["cases"]
+    check(set(cases) == {"B", "H"}, "Original case identities")
+    expected = {"A": (10, 20), "B": (5, 0), "H": (10, 0)}
+    templates = {
+        "B": "MATCH (n:NoSuchAssignedRecord {id: '<packetId>'}) RETURN DISTINCT n.id AS result",
+        "H": "MATCH (x:Tdoc) WHERE false RETURN DISTINCT x.tdocNumber AS value",
+    }
+    runs = {r["run"]: r for r in load(original / "codex-runs.json")}
+    ids = {(rep, condition): f"matched50__gpt-6-luna__low__cypher__{condition}__{rep}"
+           for rep in expected for condition in ("schema_only", "schema_domains")}
+    observations = {rid: [] for rid in ids.values()}
+    for row in records(original / "codex-gpt-6-luna-low.jsonl.gz"):
+        if row["run"] in observations:
+            observations[row["run"]].append(row)
+    for rep, expected_counts in expected.items():
+        for condition, expected_count in zip(("schema_only", "schema_domains"), expected_counts):
+            rid = ids[rep, condition]
+            run, rows = runs[rid], observations[rid]
+            check([r["packetId"] for r in rows] == packet_order and run["assigned"] == len(rows) == 50,
+                  "Original matched assignments: " + rid)
+            submitted = []
+            exact = 0
+            case = cases.get(rep) if condition == "schema_domains" else None
+            for row in rows:
+                item = gold[row["id"]]
+                pid = scorer.packet_id(item)
+                check(pid == row["packetId"] and 2 <= len(item["fields"]) <= 5, "Original requested fields: " + rid)
+                native = row["rows"]
+                value = scorer.score(scorer.identity_rows(item, item["gold"], kept),
+                                     scorer.identity_rows(item, native, kept))["exact"]
+                check(value == row["identityExact"], "Original exact score: " + rid)
+                exact += value
+                if case is not None:
+                    check(row["query"] == templates[rep].replace("<packetId>", pid) and
+                          row["status"] == "execution_error" and native is None,
+                          "Original single-column submission: " + rid)
+                    submitted.append({"id": pid, "query": row["query"]})
+            check(exact == expected_count, "Original pair count: " + rid)
+            if case is not None:
+                first = json.dumps({"queries": submitted}, separators=(",", ":")).encode()
+                check(case["outputTemplate"] == templates[rep] and case["assignments"] == case["wrongColumnCount"] == 50
+                      and case["returnedColumns"] == 1 and (case["schemaOnlyExact"], case["withValuesExact"]) == expected_counts,
+                      "Original case outcome: " + rid)
+                check(case["responseSha256"] == run["responseSha256"] == sha(first) and
+                      case["nativeEvaluationSha256"] == run["nativeEvaluationSha256"], "Original case binding: " + rid)
+
+
 def rebuild(release):
     prior = release / "studies/repeated_query_writers"
     source = runpy.run_path(str(prior / "verify.py"))
@@ -80,6 +130,7 @@ def rebuild(release):
         check(len(order[condition]) == 50 and set(order[condition]) == {scorer.packet_id(q) for q in gold.values()},
               "Packet ID set")
     check(order["schema_only"] == order["schema_domains"], "The two packets have different question order")
+    verify_original_pairs(release, scorer, gold, kept, order["schema_domains"])
     native_inputs = {}
     for n in range(1, 6):
         label = f"RAN{n}"

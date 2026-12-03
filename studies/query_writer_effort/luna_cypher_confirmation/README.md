@@ -19,7 +19,9 @@ Counts refer to exact answer sets on the same 50 questions. A retained pair requ
 | Follow-up K–T, all ten | 500 | 58 | 143 | 6 / 0 / 4 |
 | Follow-up, retained L, O, P, Q, T | 250 | 48 | 76 | 3 / 0 / 2 |
 
-In original repetitions B and H, each of the 50 guided queries projected one column. The frozen questions request two to five columns. Both batches scored zero under the requested output contract.
+The three retained original pairs scored 10 → 20 (A), 5 → 0 (B) and 10 → 0 (H) when values were added. The [pre-submission event record](pre_submission_events.json) links B and H to their first submitted files and native evaluations. Each writer initially attempted to generate queries by question type. In B, the initial Python invocation failed, followed by errors reading the packet and locating the draft script. The submitted generator then varied only the packet ID in a single-column query. In H, a JavaScript syntax error stopped the initial generator. The draft included a default query with a constant-false predicate. The next command used that query shape for every item, returning one column. All 50 queries in each batch failed the column-count check because the questions requested two to five columns.
+
+The event record summarizes the authors' inspection of local tool calls. The public verifier checks the three pair scores and the two submitted templates against the released queries, scores and submission hashes. The recorded helper-use filter flags successful external helper use. B's unsuccessful attempt to run a temporary script outside the assigned directory raised no flag under that rule.
 
 The total increased across all ten repetitions in both cohorts. Among retained pairs, the direction differed between cohorts. The [full writer comparison](../README.md#what-the-value-lists-changed) uses A–J for all 40 settings. The five retained K–T pairs also met the checks for the medium-effort input.
 

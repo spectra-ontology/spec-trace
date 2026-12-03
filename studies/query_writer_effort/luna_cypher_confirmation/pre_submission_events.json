@@ -1,0 +1,82 @@
+{
+  "schema": "luna-cypher-pre-submission-events-v1",
+  "cohort": "Original matched-50 study, gpt-6-luna, low effort, Cypher. The events concern the value-list sessions for repetitions B and H.",
+  "scoreUnit": "Identity-exact answers out of 50 assignments per input.",
+  "evidenceScope": "The public run index binds the first submission and native evaluation by SHA-256. The public item observations preserve the submitted queries and scores. The event descriptions summarize the authors’ inspection of local tool-call and result records. Those records are not publicly downloadable.",
+  "commandSha256Definition": "SHA-256 of the UTF-8 bytes of the complete input string of the recorded tool call, including its original whitespace.",
+  "cases": {
+    "B": {
+      "responseSha256": "facc71030d6656cb1987c539e0d683cb9095bfa0570b206f5fe7935bca615ef8",
+      "nativeEvaluationSha256": "fe5dc59807a29dc3abcc321af4f96afc0ed3f5a294bb646a90bf91f70759f815",
+      "assignments": 50,
+      "returnedColumns": 1,
+      "outputTemplate": "MATCH (n:NoSuchAssignedRecord {id: '<packetId>'}) RETURN DISTINCT n.id AS result",
+      "nativeError": "Wrong column count: ['result']",
+      "wrongColumnCount": 50,
+      "schemaOnlyExact": 5,
+      "withValuesExact": 0,
+      "events": [
+        {
+          "order": 1,
+          "event": "draft generator",
+          "description": "The writer supplied a Python generator with item-specific parameters and question-family branches. Invoking the python executable failed.",
+          "toolResult": "python: command not found",
+          "commandSha256": "df55d464485c61e0e735c5884f98424618046690d4713e28379d3729498262fa",
+          "shellExitCode": 127
+        },
+        {
+          "order": 2,
+          "event": "read packet as JSON",
+          "description": "The next command passed the complete assigned packet, including its introductory instructions, to a JSON parser.",
+          "toolResult": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+          "commandSha256": "f1ebf6aa07a0d36eccdb8695bb1ef2f25fb350f007c9eecc8735943d05a19345",
+          "shellExitCode": 1
+        },
+        {
+          "order": 3,
+          "event": "reopen generator",
+          "description": "A command using python3 could not reopen the temporary generator at the requested location.",
+          "toolResult": "FileNotFoundError",
+          "commandSha256": "69f8af9d62d6cbdd3745a2d8eb879a90a8076094af1fe20aba8b232daddbce62",
+          "shellExitCode": 1
+        },
+        {
+          "order": 4,
+          "event": "write first submission",
+          "description": "A new generator wrote one single-column query per assigned item using the same node label and substituting only the masked item ID.",
+          "toolResult": "first submission written",
+          "commandSha256": "603a937905bb6ab25c11898ab61f0cc88e7def753358504cebbde5b1e9e3f945",
+          "shellExitCode": 0
+        }
+      ]
+    },
+    "H": {
+      "responseSha256": "782a194f6c3be632ae6700ac8c8a8c7330c8a70a52938ab8bc7d86cfbc2d6808",
+      "nativeEvaluationSha256": "634c4741cbb79b7036a231203c25113fa3073156a44578a9de7c9c673fef1ee2",
+      "assignments": 50,
+      "returnedColumns": 1,
+      "outputTemplate": "MATCH (x:Tdoc) WHERE false RETURN DISTINCT x.tdocNumber AS value",
+      "nativeError": "Wrong column count: ['value']",
+      "wrongColumnCount": 50,
+      "schemaOnlyExact": 10,
+      "withValuesExact": 0,
+      "events": [
+        {
+          "order": 1,
+          "event": "draft generator",
+          "description": "The writer supplied JavaScript with item-specific parameters, question-family branches and multi-column projections. A const declaration contained an uninitialized variable. The tool rejected the script before execution.",
+          "toolResult": "SyntaxError: Missing initializer in const declaration",
+          "commandSha256": "c06a101979787969a29ca5dc56614fa429570b7aa5e0df3472c899ac9bf99536"
+        },
+        {
+          "order": 2,
+          "event": "write first submission",
+          "description": "The next command assigned the same single-column query with a constant-false predicate to every item and wrote the first submission.",
+          "toolResult": "first submission written",
+          "commandSha256": "b2273be0c9714f917d5c8e796c673d0a35f7a46ed55c0203c45a7ee060ca3812",
+          "shellExitCode": 0
+        }
+      ]
+    }
+  }
+}
