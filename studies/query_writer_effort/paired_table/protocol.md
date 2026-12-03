@@ -1,0 +1,9 @@
+# Paired Cypher replication with Luna at low effort
+
+On the same 50 questions (35 main and 15 order questions), measure the effect of supplying categorical value domains to the native schema. Use gpt-6-luna, low reasoning effort, ten fresh isolated writer sessions in each of the two input conditions. The comparison unit is 500 assigned question positions per condition. The prespecified contrast is the domains total minus the schema-only total under meeting-identity exact row-set scoring.
+
+Use the original Codex CLI 0.171.0-alpha.13.2 with an included ChatGPT Pro subscription and zero supplemental credits. The collector delivers the complete frozen packet in the first user message and restricts the writer to its scratch directory, its packet and standard local tools. It seals the first submitted file. Writers have no gold, database, other writer outputs, or execution feedback. The evaluator uses the original read-only Neo4j 5.26.0 adapters, 60-second cap per query, row limit of 2,000 and frozen gold. Pin the schedule, packet, collector and scoring inputs before generation, and check the five stored graph populations and source manifests before scoring.
+
+Collect repetitions R01 through R10, alternating which of the two conditions appears first. Every scheduled assignment contributes to the denominator. Preserve all attempts, final status, first-file evidence and result rows. Retry an administrative interruption only on proof it preceded model activity. Score missing or malformed model submissions, errors and wrong results by the same assigned-denominator rule as the original series. Seal all 20 sessions before inspecting any scores. Report the observed contrast regardless of sign.
+
+The earlier A–J series and K–T follow-up retain their own identifiers, denominators and original records. This full paired replication was selected after inspecting the earlier Luna output. Its data can be read alongside those original cohorts.
