@@ -24,7 +24,7 @@ Supplying the stored values increased the ten-run total of exact answers in 40 o
 | Fable 5.2 | +400 / +235 | +400 / +240 | — |
 | Haiku 5.5 | +147 / +305 | +326 / +326 | — |
 
-Thirty-nine settings use the original ten pairs A–J. After reviewing the original Luna low-effort Cypher submissions, we scheduled ten fresh pairs for that setting. Its table entry uses all twenty new sessions R01–R10. The original and new Luna Cypher sessions use the same two frozen packets and the same meeting-identity score. [Replication protocol](paired_table/protocol.md)
+Thirty-nine settings use the original ten pairs A–J. In the original low-effort Luna Cypher runs B and H with value lists, the writer's query-generation code failed. Both submissions then used a single-column query for each of the 50 questions, which requested two to five columns. For this setting, Table 10 uses all ten new pairs R01–R10, collected with the same two frozen packets and the same meeting-identity score. [Archived submission evidence](https://github.com/spectra-ontology/spec-trace/blob/d7462409699cc777a93bd18b3e92fe740a303ad4/studies/query_writer_effort/luna_cypher_confirmation/pre_submission_events.json) · [Replication protocol](paired_table/protocol.md)
 
 The 40 questions that require a qualifying disposition account for 805 exact answers with the schema and 13,664 with the values, out of 16,000 assignments per input. The ten pack lookups account for 3,609 and 3,723 out of 4,000. We also counted questions answered exactly in every run. That count increased in 20 of 24 Codex settings and 13 of 16 Claude settings. [Counts by family and setting](paired_table/results.json)
 
